@@ -27,9 +27,14 @@ def acquire():
             urls[f'{label}_{name}']=f'https://earthquake.usgs.gov/product/shakemap/{event}/us/{update}/download/{name}'
         urls[f'{label}.json']=f'https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/{event}.geojson'
     urls['datacite.txt']='https://api.datacite.org/dois/10.7910/DVN/OQCPWF'
+    # Administrative boundaries for the map only (geoBoundaries gbOpen, simplified).
+    gb='https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/'
+    urls['boundaries/geoBoundaries-TUR-ADM1_simplified.geojson']=gb+'TUR/ADM1/geoBoundaries-TUR-ADM1_simplified.geojson'
+    urls['boundaries/geoBoundaries-SYR-ADM0_simplified.geojson']=gb+'SYR/ADM0/geoBoundaries-SYR-ADM0_simplified.geojson'
     manifest=[]
     for name,url in urls.items():
         path=RAW/name
+        path.parent.mkdir(parents=True,exist_ok=True)
         record=dict(file=str(path.relative_to(ROOT)),url=url,checked_utc=datetime.now(timezone.utc).isoformat())
         try:
             if not path.exists():

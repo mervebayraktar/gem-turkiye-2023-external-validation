@@ -1,0 +1,37 @@
+system,design_scenario,code_era,esrm20_design,note
+LFINF,baseline,1975_1997,CDL-10,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,baseline,1998_2006,CDM-15,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,baseline,2007_2018,CDM-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,baseline,2019_plus,CDH-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,lower,1975_1997,CDN-0,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,lower,1998_2006,CDL-10,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,lower,2007_2018,CDM-15,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,lower,2019_plus,CDM-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,upper,1975_1997,CDM-10,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,upper,1998_2006,CDM-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,upper,2007_2018,CDH-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFINF,upper,2019_plus,CDH-25,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,baseline,1975_1997,CDL-10,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,baseline,1998_2006,CDM-15,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,baseline,2007_2018,CDM-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,baseline,2019_plus,CDH-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,lower,1975_1997,CDN-0,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,lower,1998_2006,CDL-10,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,lower,2007_2018,CDM-15,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,lower,2019_plus,CDM-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,upper,1975_1997,CDM-10,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,upper,1998_2006,CDM-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,upper,2007_2018,CDH-20,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LFM,upper,2019_plus,CDH-25,code level - design lateral coefficient (% g); author's mapping from Turkish code periods
+LWAL,baseline,1975_1997,DUL,ductility class; author's mapping from Turkish code periods
+LWAL,baseline,1998_2006,DUM,ductility class; author's mapping from Turkish code periods
+LWAL,baseline,2007_2018,DUM,ductility class; author's mapping from Turkish code periods
+LWAL,baseline,2019_plus,DUH,ductility class; author's mapping from Turkish code periods
+LWAL,lower,1975_1997,DUL,ductility class; author's mapping from Turkish code periods
+LWAL,lower,1998_2006,DUL,ductility class; author's mapping from Turkish code periods
+LWAL,lower,2007_2018,DUL,ductility class; author's mapping from Turkish code periods
+LWAL,lower,2019_plus,DUM,ductility class; author's mapping from Turkish code periods
+LWAL,upper,1975_1997,DUM,ductility class; author's mapping from Turkish code periods
+LWAL,upper,1998_2006,DUM,ductility class; author's mapping from Turkish code periods
+LWAL,upper,2007_2018,DUH,ductility class; author's mapping from Turkish code periods
+LWAL,upper,2019_plus,DUH,ductility class; author's mapping from Turkish code periods

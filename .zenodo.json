@@ -1,19 +1,22 @@
 {
-  "title": "External assessment of GEM v2026 functions using 2023 Türkiye building damage",
-  "description": "Reproducible code, aggregate tables, configuration assumptions and supplementary material for an external assessment of GEM v2026 structural fragility and vulnerability functions in Türkiye.",
+  "title": "GEM v2026 and ESRM20 fragility functions and 2023 Kahramanmaraş building damage: analysis code and aggregate outputs",
+  "description": "Reproducible code, configuration tables and aggregate outputs for a test of the GEM v2026 and ESRM20 fragility functions against reinforced-concrete building damage from the 2023 Kahramanmaraş earthquake sequence, including ShakeMap uncertainty propagation, building-class sensitivity and survey-selection bounds. Version 1.1.0 adds the ground-motion uncertainty and ESRM20 analyses and one script that draws all figures.",
   "creators": [
     {
       "name": "Bayraktar, Merve",
-      "affiliation": "Hacettepe University"
+      "affiliation": "Hacettepe University",
+      "orcid": "0000-0001-6360-5013"
     }
   ],
   "license": "MIT",
+  "version": "1.1.0",
   "keywords": [
-    "seismic vulnerability",
-    "fragility",
+    "seismic fragility",
+    "model testing",
     "Kahramanmaras earthquakes",
     "Global Earthquake Model",
-    "external validation"
+    "ESRM20",
+    "ShakeMap uncertainty"
   ],
   "upload_type": "software",
   "access_right": "open"

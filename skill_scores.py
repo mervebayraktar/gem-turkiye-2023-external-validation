@@ -1,13 +1,10 @@
-"""Analyses added after an internal reviewer-style audit.
+"""Skill scores, score surfaces and sample-composition checks (aggregate tables only).
 
 All ACI outputs are reproducible from distributed inputs.  No Gaziantep
 building-level output is written because that source is CC BY-NC-ND 4.0.
 """
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
@@ -19,8 +16,7 @@ from fragility_tools import score_states, state_probabilities
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "outputs" / "aci133_exploratory" / "building_results.csv"
 BUILDINGS = ROOT / "data" / "processed" / "aci133_buildings.csv"
-OUT = ROOT / "outputs" / "manuscript_enhanced"
-SUBMISSION = ROOT / "manuscript" / "AJSE_submission"
+OUT = ROOT / "outputs" / "sensitivity"
 BASE = "lfinf__baseline__exact"
 SCOPE = "two_main_events"
 SEED = 20230929
@@ -107,31 +103,6 @@ def median_beta_surface(results: pd.DataFrame) -> None:
                         "beta_at_boundary": best.beta_scale in (beta_scales.min(), beta_scales.max())})
     write(pd.DataFrame(summary), "Table_theta_beta_optima.csv")
 
-    # A compact two-panel surface for Brier and RPS, the metrics used for skill.
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"],
-                         "mathtext.fontset": "stix", "font.size": 8.5,
-                         "pdf.fonttype": 42, "ps.fonttype": 42})
-    fig, axes = plt.subplots(1, 2, figsize=(6.7, 3.0), constrained_layout=True)
-    for ax, metric, title in zip(
-            axes, ["brier", "ranked_probability_score"],
-            ["Multiclass Brier score", "Ranked probability score"]):
-        z = surface.pivot(index="beta_scale", columns="theta_scale", values=metric)
-        im = ax.contourf(z.columns, z.index, z.to_numpy(), levels=18, cmap="viridis_r")
-        best = surface.loc[surface[metric].idxmin()]
-        ax.plot(1, 1, marker="x", color="white", mec="black", mew=0.7, ms=6,
-                label="Published")
-        ax.plot(best.theta_scale, best.beta_scale, marker="o", color="#B85F47",
-                mec="white", mew=0.7, ms=5, label="Minimum")
-        ax.set(xlabel=r"Multiplier on published median $\theta$",
-               ylabel=r"Multiplier on published total $\beta$", title=title)
-        ax.set_xlim(theta_scales.min(), theta_scales.max())
-        ax.set_xticks(np.arange(0.4, 1.61, 0.2))
-        ax.legend(frameon=False, fontsize=7, loc="upper right")
-        fig.colorbar(im, ax=ax, pad=0.02)
-    fig.savefig(SUBMISSION / "Fig_theta_beta_surface.pdf", bbox_inches="tight")
-    fig.savefig(SUBMISSION / "Fig_theta_beta_surface.png", dpi=600, bbox_inches="tight")
-    plt.close(fig)
-
 
 def selection_and_g1(results: pd.DataFrame, buildings: pd.DataFrame) -> None:
     base = results[(results.scenario == BASE) & (results.event_scope == SCOPE)].copy()
@@ -189,7 +160,7 @@ def main() -> None:
     score_reference_and_rank_ci(results)
     median_beta_surface(results)
     selection_and_g1(results, buildings)
-    print("Reviewer-enhancement outputs written to", OUT)
+    print("Skill-score tables written to", OUT)
 
 
 if __name__ == "__main__":

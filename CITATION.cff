@@ -1,16 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this analysis package, please cite the associated article and this software release."
-title: "External assessment of GEM v2026 functions using 2023 Türkiye building damage"
+title: "GEM v2026 and ESRM20 fragility functions and 2023 Kahramanmaraş building damage: analysis code and aggregate outputs"
 type: software
 authors:
   - family-names: Bayraktar
     given-names: Merve
     affiliation: Hacettepe University
     email: merve.bayraktar@hacettepe.edu.tr
-version: 1.0.0
-date-released: 2026-10-10
+    orcid: "https://orcid.org/0000-0001-6360-5013"
+version: 1.1.0
+date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/mervebayraktar/gem-turkiye-2023-external-validation"
-doi: 10.5281/zenodo.23287448
-url: "https://doi.org/10.5281/zenodo.23287448"
-

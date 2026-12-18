@@ -1,16 +1,26 @@
-"""Reproduce audit and exploratory runs; no email, upload or publication."""
+"""Reproduce every result and figure; see README for inputs placed by hand."""
 import subprocess
 import sys
-from pipeline import ROOT
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+STEPS = [
+    "acquire.py",                       # GEM, USGS and geoBoundaries inputs (network)
+    "fetch_damage.py",                  # Gaziantep workbook (network)
+    "aci133_analysis.py",               # samples, baseline metrics, class/event/code-C sensitivities
+    "sensitivity_analyses.py",   # calibration, IM groups, bootstrap, Gaziantep replication
+    "skill_scores.py",         # score surfaces, climatology skill
+    "gm_uncertainty.py",                # ShakeMap uncertainty propagation
+    "esrm20_comparison.py",             # GEM v2026 versus ESRM20 on the same buildings
+    "make_figures.py",                  # Figures 1-8
+]
 
 
 def main():
-    commands=[['acquire.py'],['fetch_damage.py'],['pipeline.py','inventory'],['audit_damage.py']]
-    for h in [3,4]:
-        commands.append(['pipeline.py','analyse','data/private/buildings.csv','data/private/hypothesis_assignments.csv',
-                         f'data/private/damage_map_heavy{h}.csv',f'data/private/exploratory_heavy{h}'])
-    commands.append(['summarize.py'])
-    for args in commands:subprocess.run([sys.executable,*args],cwd=ROOT,check=True)
+    for script in STEPS:
+        print(f"== {script}", flush=True)
+        subprocess.run([sys.executable, script], cwd=ROOT, check=True)
 
 
-if __name__=='__main__':main()
+if __name__ == "__main__":
+    main()

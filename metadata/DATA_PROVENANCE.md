@@ -37,7 +37,7 @@ Four events were selected because they occurred before the field survey and are 
 | event2 | us6000jlqa | Mw 7.5, 2023-02-06 10:24:48 | second mainshock |
 | event4 | us6000jqcn | Mw 6.3, 2023-02-20 17:04:29 | later damaging event before survey |
 
-USGS magnitudes are retained because the ground-motion grids are USGS ShakeMap products. AFAD reports different values for some events (notably Mw 7.7 and 7.6 for the mainshocks and approximately Mw 6.4 for the 20 February event); the manuscript must state the magnitude agency whenever values are quoted.
+USGS magnitudes are retained because the ground-motion grids are USGS ShakeMap products. AFAD reports different values for some events (notably Mw 7.7 and 7.6 for the mainshocks and approximately Mw 6.4 for the 20 February event); state the magnitude agency whenever values are quoted.
 
 Two event scopes are evaluated: the two mainshocks and all four survey-preceding events. Maximum IM is the primary practical representation. It is not a physical sequential-damage model. Thousands of smaller aftershocks are not individually included because the source dataset does not supply a consistent event-specific IM block for each and intact-building fragility functions do not define damaged-state transitions.
 
@@ -56,3 +56,38 @@ Recommended use in this project:
 3. compare the AFAD and source values and repeat residual-correlation diagnostics;
 4. do not directly replace Vs30 inside already site-adjusted ShakeMap IMs, which could double-apply site effects;
 5. if AFAD Vs30 is to alter ground-motion estimates, rebuild the ground-motion field from TADAS records or a documented GMM/site-amplification workflow.
+
+## Added in version 1.1.0
+
+### ShakeMap uncertainty
+
+`gm_uncertainty.py` reads the USGS `uncertainty.xml` grids of the same ShakeMap versions as the median grids
+(`acquire.py`). The standard deviations (STDPGA, STDPSA03, STDPSA06, STDPSA10, natural-log units) are sampled at each
+building. Residuals are spatially correlated with the Jayaram and Baker (2009) model for SA(0.6 s)
+(range 18.8 km) and drawn 2,000 times (seed 20230929) in three variants: spatially correlated, independent and
+shared between the two main shocks. Simulated intensities beyond the intensity range of the GEM vulnerability
+functions are held at the end of that range; at most 6 of 109 buildings were affected in any realisation.
+
+### ESRM20 fragility functions
+
+European Building Vulnerability Database v2.1, Zenodo `10.5281/zenodo.4062410`, CC BY 4.0. The file
+`esrm20_fragility_various_IM_lognormal.xlsx` (md5 `95219040f604d1f700d6bacf74ca8c9a`) is read from its `Final`
+sheet by `model_adapters.extract_esrm20_rc()`, which writes the reinforced-concrete rows to
+`config/esrm20_fragility_rc.csv` (one median per damage state and one total dispersion per class, including the
+0.30 building-to-building component). ESRM20 vulnerability functions give total replacement cost and are not
+used. The mapping from the ACI 133 attributes to ESRM20 classes is in `config/esrm20_taxonomy_scenarios.csv`;
+ESRM20 frame classes stop at six storeys and wall classes at twelve.
+
+### GEM fragility parameter tables used in this release (sha256)
+
+- `structural_fragility_params_PGA.csv`: `21ff52e1298e9dbce7ab80946086cf18edf6977d2154594016df4e4659b12b5d`
+- `structural_fragility_params_SA(0.3).csv`: `74c546703f58a451c2b0913c82e11f160d7e203813f34521f15709509c2cc34c`
+- `structural_fragility_params_SA(0.6).csv`: `c0db03e5b3e2f6eb8c610fdc98ae8c3705603a5c62c2cd13cd48d39dafe8c1cc`
+- `structural_fragility_params_SA(1.0).csv`: `df855eb85ff0127d2862fca66c5e5067591840fd3e4c4a1427bf366a8576a025`
+
+### Administrative boundaries (map only)
+
+geoBoundaries gbOpen (Runfola et al. 2020), simplified Türkiye ADM1 and Syria ADM0 files, downloaded by
+`acquire.py`. sha256 of the files used for the map figure: Türkiye ADM1
+`94f64008c50e1953a56eb9dc1fb7367944d2290c6da5976a4f31e7eca35b3117`, Syria ADM0
+`9ce5373686efe3f6e0585abfa16ce310a32985af22f8c58e1585c36ff45c6d10`.

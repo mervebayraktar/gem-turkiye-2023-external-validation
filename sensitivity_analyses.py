@@ -1,4 +1,4 @@
-"""Publication-focused analyses for the AJSE manuscript.
+"""Calibration, IM-group, class-sensitivity, bootstrap and Gaziantep replication analyses (aggregate tables only).
 
 This module leaves both source workbooks unchanged.  It produces only aggregate
 outputs for the CC BY-NC-ND Gaziantep dataset and never writes derived
@@ -30,7 +30,7 @@ from pipeline import evaluate, read_grid, read_model, sample_grid
 
 ROOT = Path(__file__).resolve().parent
 ACI_OUT = ROOT / "outputs/aci133_exploratory"
-OUT = ROOT / "outputs/manuscript_enhanced"
+OUT = ROOT / "outputs/sensitivity"
 GAZIANTEP_SOURCE = RAW / "rapor_final_v2.xlsx"
 BASE = "lfinf__baseline__exact"
 PRIMARY_SCOPE = "two_main_events"
@@ -401,7 +401,7 @@ def main() -> None:
         "gaziantep_distribution": "Only aggregate results written; no derived ND-licensed microdata exported.",
     }
     (OUT / "analysis_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"Enhanced manuscript analyses written to {OUT}")
+    print(f"Sensitivity analyses written to {OUT}")
 
 
 if __name__ == "__main__":

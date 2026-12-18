@@ -1,4 +1,4 @@
-"""ACI133 external assessment of GEM v2026 Turkey functions.
+"""Building-level evaluation of the GEM v2026 Türkiye functions on the ACI 133 database.
 
 The workbook is treated as immutable. Taxonomy attributes absent from the source are
 represented by named sensitivity scenarios; they are never written back as observations.
